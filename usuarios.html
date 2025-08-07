@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Usuarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <h1>Registro de Usuario</h1>
+  <form id="form-usuario">
+    <input type="email" id="email" placeholder="Correo" required>
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <select id="role">
+      <option value="ADMIN">Admin</option>
+      <option value="TALLER">Taller</option>
+    </select>
+    <input type="password" id="password" placeholder="Contraseña" required>
+    <button type="submit">Registrar</button>
+  </form>
+
+  <div id="mensaje"></div>
+
+  <script src="js/usuarios.js"></script>
+</body>
+</html>

@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from corsheaders.defaults import default_headers, default_methods
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -64,6 +66,7 @@ import pymysql ; pymysql.install_as_MySQLdb()
 AUTH_USER_MODEL = "usuarios.Usuario"
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware', 
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -72,6 +75,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+
 
 ROOT_URLCONF = 'Rodax.urls'
 
@@ -159,9 +164,20 @@ SIMPLE_JWT = {
 
 MIDDLEWARE.insert(0, "corsheaders.middleware.CorsMiddleware")
 
+
+
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4200",
+    "http://127.0.0.1:5500",  # si corres tu HTML con Live Server de VSCode
+    "http://localhost:5500"
 ]
+
+
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    'Authorization',
+    'Content-Type',
+]
+
+CORS_ALLOW_METHODS = list(default_methods)
 
 
 STATIC_URL = "static/"
